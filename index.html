@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#0d0d0d">
+  <title>断时 Quiet Fast · 安静的轻断食计时与记录</title>
+  <meta name="description" content="为 iPhone 设计的轻断食计时与记录工具。选择计划，随时看进度，按实际时间留下一笔记录。无需注册，没有广告。">
+  <meta property="og:title" content="断时 Quiet Fast · 安静地记录">
+  <meta property="og:description" content="在 iPhone 上计时、补记和回看每一次轻断食。无需注册，没有广告。">
+  <meta property="og:locale" content="zh_CN">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="mark.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="brand.js"></script>
+  <script defer src="site.js"></script>
+</head>
+<body>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="external" viewBox="0 0 24 24"><path d="M5 19 19 5M6 5h13v13"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="M12 3v17m-7-7 7 7 7-7"/></symbol>
+    <symbol id="reset" viewBox="0 0 24 24"><path d="M4 11a8 8 0 1 1 2 7M4 5v6h6"/></symbol>
+  </svg>
+  <a class="skip" href="#timer">直接体验计时</a>
+  <header id="top" class="dark">
+    <div class="wrap navrow">
+      <a class="brand" aria-label="断时首页" href="#top"><img src="mark.svg" alt=""><img src="wordmark.svg" alt="断时"></a>
+      <nav aria-label="主要导航" id="links">
+        <a href="#timer">计时</a><a href="#plans">计划</a><a href="#records">记录</a><a href="#daily">日常</a><a href="#privacy">隐私</a>
+      </nav>
+      <a class="download" href="https://apps.apple.com/cn/app/id6808470535">下载断时 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      <button id="menu" aria-expanded="false" aria-controls="links" aria-label="打开导航"><span></span><span></span></button>
+    </div>
+  </header>
+  <main>
+    <section class="hero dark" aria-labelledby="headline">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow" lang="en">Quiet Fast</div>
+          <h1 id="headline">安静地记录</h1>
+          <p>为 iPhone 设计的轻断食计时与记录工具。</p>
+          <div class="actions">
+            <a class="pill" href="#timer">体验断时 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="jump" href="https://apps.apple.com/cn/app/id6808470535">App Store 下载 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          </div>
+        </div>
+        <div class="instrument">
+          <svg class="blueprint" viewBox="-400 -400 800 800" aria-hidden="true" fill="none">
+            <defs>
+              <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                <path d="M0 48V0H48" stroke="#fff" stroke-opacity=".18"/>
+              </pattern>
+              <path id="cross" d="M-7 0H7M0-7V7" stroke="white" stroke-width="1.5"/>
+            </defs>
+            <rect x="-600" y="-600" width="1200" height="1200" fill="url(#grid)"/>
+            <g stroke="white" stroke-opacity=".23">
+              <circle r="364"/><circle r="300"/><circle r="227" stroke-dasharray="2 5"/>
+              <path d="M0-600V600M-600 0H600M-192-480V480M192-480V480M-480-192H480M-480 192H480"/>
+              <path d="M-335-335 335 335M-335 335 335-335" stroke-dasharray="4 6" opacity=".65"/>
+            </g>
+            <g id="ticks" stroke="white"></g>
+            <g class="indices" text-anchor="middle" fill="currentColor" dominant-baseline="central">
+              <text y="-328">00</text><text x="328">06</text>
+              <text y="328">12</text><text x="-328">18</text>
+            </g>
+            <g opacity=".85">
+              <use href="#cross" x="-192" y="-192"/><use href="#cross" x="192" y="-192"/>
+              <use href="#cross" x="192" y="192"/><use href="#cross" x="-192" y="192"/>
+            </g>
+          </svg>
+          <button id="emblem" aria-label="播放断时品牌动效" title="播放品牌动效">
+            <svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
+              <circle cx="50" cy="50" r="45.5" fill="none" stroke="currentColor" stroke-width="9"/>
+              <path id="sector" d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/>
+              <defs><clipPath id="inside"><path d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/></clipPath></defs>
+              <circle id="fill" clip-path="url(#inside)" cx="19.44" cy="50" r="0"/>
+              <path id="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <section id="timer" aria-labelledby="timer-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>01</span>计时</div>
+          <h2 id="timer-title">什么时候结束，<br>由你决定。</h2>
+          <p>达标后，计时仍会继续。无论提前结束还是晚一点结束，都按实际时长记录。</p>
+          <div class="timeline" id="timeline">
+            <label for="elapsed">16:8 计时示例 <strong id="sample-time"></strong></label>
+            <div class="ruler">
+              <input type="range" id="elapsed" min="0" max="58800" step="60" value="22740" aria-label="调整示例已计时时长">
+            </div>
+            <div class="moments" role="group" aria-label="跳转到示例时间">
+              <button data-seconds="0"><b>19:00</b> 开始</button>
+              <button data-seconds="57600"><b>11:00</b> 达标</button>
+              <button data-seconds="58800"><b>11:20</b> 超出</button>
+            </div>
+          </div>
+          <div id="result" hidden><p role="status"></p><a href="#records" class="jump">查看这笔记录 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></div>
+        </div>
+        <div class="timer-demo">
+          <div class="clock">
+            <svg viewBox="0 0 320 320" fill="none" stroke-width="10" aria-hidden="true">
+              <circle cx="160" cy="160" r="154" stroke="#e9e9ea"/>
+              <circle id="progress" cx="160" cy="160" r="154" pathLength="100" transform="rotate(-90 160 160)" stroke-dasharray="39.48 101" stroke="currentColor" stroke-linecap="round"/>
+            </svg>
+            <span id="state">断食中</span><strong id="readout">09:41:00</strong><span id="detail">距离目标</span>
+          </div>
+          <div class="timer-actions">
+            <div class="modes" id="modes" role="group" aria-label="计时方式">
+              <button id="count-down" aria-pressed="true">倒计时</button>
+              <button id="count-up" aria-pressed="false">正计时</button>
+            </div>
+            <button class="pill" id="start" hidden>开始断食</button>
+            <button class="pill" id="finish">结束</button>
+            <button id="restart" aria-label="重新体验" title="重新体验"><svg class="icon" aria-hidden="true"><use href="#reset"/></svg><span>重新体验</span></button>
+          </div>
+        </div>
+      </div>
+      <dialog id="confirmation" aria-labelledby="confirm-title" aria-describedby="duration times save-note">
+        <h3 id="confirm-title">结束一次 16:8 断食</h3>
+        <strong id="duration"></strong>
+        <div id="times"></div>
+        <p id="save-note">示例仅在本页保留一笔，刷新后清除。</p>
+        <button id="save" class="pill">结束并保存</button>
+        <button class="jump" id="cancel" autofocus>继续计时</button>
+      </dialog>
+    </section>
+
+    <section id="plans" aria-labelledby="plans-title">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <div class="eyebrow"><span>02</span>计划</div>
+          <h2 id="plans-title">按自己的节奏。</h2>
+          <p>拖动圆点，试试不同的时间分配。<br>白色代表断食，黑色代表进食。</p>
+          <div class="presets" role="group" aria-label="常用单日计划">
+            <button data-hours="12">12:12</button><button data-hours="14">14:10</button><button data-hours="16" aria-pressed="true">16:8</button><button data-hours="18">18:6 <small>Pro</small></button>
+          </div>
+          <p id="plan-access" aria-live="polite"></p>
+        </div>
+        <div class="plan-demo">
+          <div id="plan-dial" role="slider" tabindex="0" aria-label="自定义单日断食目标（小时）" aria-valuemin="12" aria-valuemax="23" aria-valuenow="16">
+            <svg viewBox="0 0 320 320" fill="none" aria-hidden="true">
+              <circle cx="160" cy="160" r="133" stroke="white" stroke-width="36"/>
+              <path id="eating" stroke="#111" stroke-width="36" stroke-linecap="round"/>
+              <g id="hour-marks" stroke="#111"></g>
+              <g id="handle">
+                <circle r="29" fill="transparent"/>
+                <circle class="knob" r="22" fill="white" stroke="#0002"/>
+              </g>
+            </svg>
+            <strong id="plan-name">16:8</strong>
+          </div>
+          <div class="adjust">
+            <button aria-label="减少一小时" id="less">−</button>
+            <span id="ratio"></span>
+            <button aria-label="增加一小时" id="more">+</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="records" class="dark" aria-labelledby="records-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>03</span>记录</div>
+          <h2 id="records-title">每一次，<br>都有记录。</h2>
+          <p>忘了计时可以补记，记错了也能改。回看一周的断食时长，还能读到当时写下的心情和笔记。</p>
+          <div class="tabs" role="group" aria-label="查看示例记录">
+            <button data-chart="duration" aria-pressed="true">断食时长</button><button data-chart="distribution" aria-pressed="false">近期分布</button><button data-chart="weight" aria-pressed="false">体重趋势</button>
+          </div>
+        </div>
+        <div class="chart" aria-label="示例数据" role="group">
+          <div class="chart-heading">
+            <div><span id="graph-label"></span><strong id="metric" aria-live="polite"></strong></div>
+            <div class="modes" id="periods" role="group" aria-label="统计周期">
+              <button data-period="0" aria-pressed="true">周</button><button data-period="1" aria-pressed="false">月</button><button data-period="2" aria-pressed="false">年</button>
+            </div>
+            <div id="legend" hidden><span>达成目标</span><span>提前结束</span><span>无记录</span></div>
+          </div>
+          <div id="plot"></div>
+          <div class="chart-foot"><span>示例数据</span><span id="explore"></span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="daily" aria-labelledby="daily-title">
+      <div class="wrap split reverse">
+        <div class="copy">
+          <div class="eyebrow"><span>04</span>日常</div>
+          <h2 id="daily-title">看一眼，<br>就知道进度。</h2>
+          <p id="device-copy" aria-live="polite">主屏幕小组件会显示剩余时间，也能看到开始时间和目标时间。</p>
+          <div class="tabs" role="group" aria-label="切换展示位置">
+            <button data-device="home" aria-pressed="true">主屏幕</button>
+            <button data-device="lock" aria-pressed="false">锁定屏幕</button>
+            <button data-device="island" aria-pressed="false">灵动岛</button>
+          </div>
+        </div>
+        <div class="devices" data-view="home" role="img" aria-label="断时小组件示意，16:8 断食中，距离目标 9 小时 41 分钟">
+          <div class="phone">
+            <div class="screen">
+              <svg class="wallpaper" viewBox="0 0 400 560" fill="none" aria-hidden="true"></svg>
+              <div class="statusbar">
+                <span>1:19</span>
+                <div class="island"><span><img src="mark.svg" alt="">断食中</span><b>09:41:00</b></div>
+                <svg viewBox="0 0 75 16" fill="currentColor" aria-hidden="true">
+                  <path d="M0 13V9h3v4zm5 0V7h3v6zm5 0V5h3v8zm5 0V3h3v10z"/>
+                  <path d="M23 6Q32-2 41 6M26 9Q32 4 38 9M29 12Q32 9 35 12" fill="none" stroke="currentColor" stroke-width="2.5"/>
+                  <rect x="46" y="2" width="25" height="12" rx="4" fill="none" stroke="currentColor" opacity=".65"/>
+                  <rect x="48" y="4" width="20" height="8" rx="2"/><path d="M73 6q4 2 0 4z"/>
+                </svg>
+              </div>
+              <div class="home-view">
+                <div class="widget">
+                  <div class="mini-clock"><svg viewBox="0 0 128 128" fill="none" stroke-width="8"><circle cx="64" cy="64" r="60" stroke="#eee"/><circle cx="64" cy="64" r="60" stroke="#111" stroke-linecap="round" pathLength="100" stroke-dasharray="39.48 101" transform="rotate(-90 64 64)"/></svg>09:41:00</div>
+                  <dl><dt>目标</dt><dd>16:8</dd><dt>开始</dt><dd>19:00</dd><dt>目标时间</dt><dd>11:00</dd></dl>
+                </div>
+                断时
+              </div>
+              <div class="lock-view">
+                <div class="lock-time">1:19</div>
+                <div class="live"><img src="mark.svg" alt=""><div>断食中<b>09:41:00</b></div><div>目标<b>16:8</b></div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="privacy" aria-labelledby="privacy-title">
+      <div class="wrap split">
+        <div class="copy">
+          <div class="eyebrow"><span>05</span>隐私与使用</div>
+          <h2 id="privacy-title">无需注册。<br>没有广告。</h2>
+          <p>打开就能开始。记录先保存在本机。</p>
+        </div>
+        <div class="questions">
+          <details open><summary>记录会同步到哪里？</summary><p>默认保存在本机。使用断时 Pro 时，可以选择将断食记录同步到自己的 iCloud 私有数据库。体重记录仅保存在当前设备。</p></details>
+          <details><summary>哪些功能可以免费使用？</summary><p>12 至 16 小时的单日计划、计时、提醒、补记、历史统计、体重记录、小组件、实时活动，以及断食记录的导入与恢复都免费。</p></details>
+          <details><summary>断时 Pro 有哪些功能？</summary><p>Pro 提供 17 至 23 小时的单日计划和多日计划、断食记录的 iCloud 同步与导出，以及 App 内的自定义强调色。可以按月或按年订阅，也可以终身买断。</p></details>
+          <details><summary>换了手机，怎么找回记录？</summary><p>在新设备上，可以免费导入之前导出的断食记录。如果使用 Pro 并已开启 iCloud 同步，用同一个 Apple 账户登录并在断时中开启同步。以上方式均不包含体重记录。</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="dark closing" aria-label="下载断时">
+      <div class="wrap">
+        <img class="final-mark" src="mark.svg" alt="">
+        <h2><img src="wordmark.svg" alt="断时"><span>安静地记录</span></h2>
+        <a class="pill" href="https://apps.apple.com/cn/app/id6808470535">App Store 下载 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+      </div>
+    </section>
+  </main>
+  <footer class="dark">
+    <div class="wrap">
+      <div class="footer-row">
+        <a href="#top" class="brand" aria-label="断时，返回顶部"><img src="mark.svg" alt=""><img src="wordmark.svg" alt="断时"></a>
+        <div class="legal">
+          <a href="https://yofeecai.github.io/quietfast-privacy/support.html?lang=zh-Hans">技术支持</a>
+          <a href="https://yofeecai.github.io/quietfast-privacy/">隐私政策</a>
+          <a href="https://www.apple.com/legal/internet-services/itunes/dev/stdeula/">使用条款</a>
+        </div>
+      </div>
+      <p>断时只提供计时、记录和提醒，不提供医疗建议。未成年人、孕期或哺乳期人群，以及有饮食障碍史、特定疾病或用药疑虑的人，请先咨询合格专业人士。</p>
+    </div>
+  </footer>
+</body>
+</html>
