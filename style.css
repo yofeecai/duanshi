@@ -42,12 +42,12 @@ button, summary, a, input { outline-offset: 5px }
 .wrap { width: min(100% - var(--gutter)*2, 1280px); margin-inline: auto }
 .skip { position: fixed; z-index: 10; top: 1rem; left: 1rem; transform: translateY(-190%); background: white; padding: 12px 18px }
 .skip:focus { transform: none }
-.pill, .jump, .download, .brand, nav a, .legal a, .actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; white-space: nowrap }
+.pill, .jump, .download, .brand, nav a, footer a, .actions { display: inline-flex; align-items: center; justify-content: center; gap: 10px; min-height: 44px; white-space: nowrap }
 .pill { background: var(--ink); color: var(--paper); min-height: 54px; border-radius: 99px; padding: 0 27px; font-weight: 600; line-height: 1.25; gap: 15px }
 .pill:focus-visible { outline-color: var(--ink) }
 .jump { font-weight: 500 }
 .actions { gap: clamp(20px, 2.6vw, 42px) }
-.pill, .jump, .download, .icon, nav a, .legal a { transition: opacity .2s, background-color .2s, border-color .2s, transform .2s, color .2s }
+.pill, .jump, .download, .icon, nav a, footer a { transition: opacity .2s, background-color .2s, border-color .2s, transform .2s, color .2s }
 .pill:active, .jump:active, a:active, button:not(:disabled):active { opacity: .8 }
 
 /* 导航与品牌首屏 */
@@ -229,10 +229,11 @@ body:has(dialog[open]) { overflow: hidden }
 #plot .bar.active { fill: #a3a3a3 }
 
 /* 日常 */
-/* 三个位置复用同一台设备示意，页面背景在屏幕外保持纯白。 */
+/* 日常使用示例复用同一台设备，页面背景在屏幕外保持纯白。 */
 #daily { overflow: hidden }
 #daily .split { padding-block: 0; align-items: end }
 #daily .copy { padding-block: clamp(88px, 9vw, 138px); align-self: center }
+#daily .tabs button { min-width: 44px }
 #device-copy { min-height: 3.6em }
 .devices { width: 100%; max-width: 530px; justify-self: center; display: grid; align-content: end; container-type: inline-size; padding-top: 70px }
 .phone { position: relative; width: 83%; height: 92cqw; border-radius: 13cqw 13cqw 0 0; padding: 2.65cqw 2.65cqw 0;
@@ -246,21 +247,27 @@ body:has(dialog[open]) { overflow: hidden }
 .island { position: absolute; left: 50%; transform: translateX(-50%); width: 23cqw; border-radius: 10cqw; height: 7.3cqw; background: black; color: white; justify-content: space-between; align-items: center; display: flex; padding-inline: 3cqw; font-size: 2.8cqw }
 .island span { display: flex; gap: 1cqw; align-items: center }
 .devices img { width: 2.7cqw; filter: invert(1) }
-.devices:not([data-view="island"]) .island > *, .devices:not([data-view="home"]) .home-view, .devices:not([data-view="lock"]) .lock-view { display: none }
+.devices:not([data-view="island"]) .island > *, .devices:not([data-view="home"]) .home-view,
+.devices:not([data-view="lock"]) .lock-view, .devices:not([data-view="reminder"]) .reminder-view { display: none }
 .home-view { width: 88%; margin: 3cqw auto; text-align: center; font-size: 2.7cqw; font-weight: 550 }
 .widget { color: #111; background: white; display: flex; align-items: center; justify-content: space-between; padding: 4cqw 5cqw; border-radius: 6cqw; height: 32cqw; box-shadow: 0 1cqw 3cqw #0001; margin-bottom: 1cqw }
 .mini-clock { width: 38%; font-weight: 600; font-size: 3.4cqw }
 dl { display: grid; grid-template-columns: auto auto; align-items: center; gap: 2.25cqw 2cqw; font-size: 3cqw; width: 46%; text-align: left; line-height: 1.25 }
 dt { color: #626267 }
 dd { text-align: right; font-weight: 550 }
-[data-view="lock"] .screen { background: #262626; color: white }
-[data-view="lock"] .wallpaper { stroke: #ddd }
-[data-view="lock"] .statusbar > span { visibility: hidden }
+:is([data-view="lock"], [data-view="reminder"]) .screen { background: #262626; color: white }
+:is([data-view="lock"], [data-view="reminder"]) .wallpaper { stroke: #ddd }
+:is([data-view="lock"], [data-view="reminder"]) .statusbar > span { visibility: hidden }
 .lock-time { text-align: center; font-size: 20cqw; font-weight: 600; letter-spacing: -.05em; line-height: 1.25; margin: 2cqw 0 11cqw }
 .live { display: flex; align-items: center; gap: 2.6cqw; color: white; background: #080808e8; padding: 4cqw; width: 92%; border-radius: 6cqw; margin: 0 auto; font-size: 3cqw; line-height: 1.32 }
 .live img { width: 4.2cqw }
 .live b { display: block; font-size: 5.6cqw; font-weight: 600 }
 .live div:last-child { margin-left: auto; text-align: right }
+.notice { display: flex; align-items: center; gap: 2.5cqw; margin: 0 4%; padding: 3cqw; border-radius: 5cqw; background: #ffffffed; color: #111; font-size: max(12px, 3.5cqw); line-height: 1.4 }
+.notice img { width: 9cqw; background: white; border-radius: 2cqw; padding: 1.1cqw; filter: none }
+.notice > div { flex: 1 }
+.notice-meta { display: flex; justify-content: space-between; margin-bottom: .5cqw; font-size: max(10px, 2.8cqw); color: #555 }
+.notice strong { display: block; font-weight: 600 }
 [data-view="island"] .island { width: 49cqw; height: 8cqw }
 [data-view="island"] .statusbar { padding-inline: 3cqw }
 [data-view="island"] .statusbar > span { font-size: 2.8cqw; margin-left: 2cqw }
@@ -281,9 +288,10 @@ details p { padding-right: 22px; padding-bottom: 26px; color: var(--secondary); 
 .closing h2 { display: flex; align-items: center; justify-content: center; font-size: clamp(31px, 3.4vw, 56px); margin: 24px 0 40px }
 .closing h2 img { height: .92em; filter: invert(1) }
 .closing h2 span { margin-left: .45em; color: #aaa }
-.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-block: 26px }
+.footer-row { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 6px 24px; border-top: 1px solid var(--line); padding-block: 26px }
 footer .brand img { height: 22px }
-.legal { gap: 24px; font-size: 14px }
+.contact { font-size: 14px; color: #bfbfc1 }
+.legal { gap: 24px; margin-left: auto; font-size: 14px }
 
 @media (hover: hover) {
   .pill:hover { opacity: .88 }
@@ -293,7 +301,7 @@ footer .brand img { height: 22px }
   .moments button[aria-pressed=true]:hover { color: white }
   #restart:hover { color: var(--ink) }
   .download:hover { border-color: currentColor }
-  nav a:hover, .legal a:hover, .modes button:hover, .tabs button:hover, .moments button:hover { color: var(--ink) }
+  nav a:hover, footer a:hover, .modes button:hover, .tabs button:hover, .moments button:hover { color: var(--ink) }
   .dark .modes [aria-pressed=true]:hover { color: #111 }
   .presets button:not([aria-pressed=true]):hover, .adjust button:enabled:hover { box-shadow: inset 0 0 0 1px #aaa }
 }
@@ -399,7 +407,7 @@ footer .brand img { height: 22px }
   #daily .tabs { margin-top: 12px }
   summary { padding-block: 20px; font-size: 17px }
   details p { font-size: 15px }
-  .footer-row { flex-direction: column; align-items: start; gap: 6px }
+  .legal { width: 100% }
   footer .brand img { height: 21px }
   .final-mark { width: 56px }
 }

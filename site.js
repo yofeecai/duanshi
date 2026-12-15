@@ -186,18 +186,21 @@ dial.onpointermove = event => {
 };
 chooseHours(16);
 
-// 独立的设备示意共享同一时刻，切换位置不改变正在体验的计时。
+// 同一笔 16:8 计划。提醒示意取达标前一小时，切换示意不改变正在体验的计时。
 const examples = {
   home: ['主屏幕小组件', $('#device-copy').innerText],
   lock: ['锁定屏幕实时活动', '开启实时活动后，在锁定屏幕\n就能查看计时状态和剩余时间。'],
-  island: ['灵动岛', '在支持灵动岛的 iPhone 上，\n实时活动也能显示断食进度。']
+  island: ['灵动岛', '在支持灵动岛的 iPhone 上，\n实时活动也能显示断食进度。'],
+  reminder: ['达标前提醒', '定时提醒你开始，断食中自动跳过。\n达标前 1 小时和达标时可分别提醒。']
 };
 for (const tab of all('[data-device]')) tab.onclick = () => {
   const place = tab.dataset.device;
   const [label, copy] = examples[place];
   for (const button of all('[data-device]')) button.setAttribute('aria-pressed', button === tab);
   $('.devices').dataset.view = place;
-  $('.devices').setAttribute('aria-label', label + '示意，16:8 断食中，距离目标 9 小时 41 分钟');
+  const detail = place === 'reminder' ? '10:00，距离断食目标还有 1 小时，预计在 11:00 达成目标。' :
+    '16:8 断食中，距离目标 9 小时 41 分钟';
+  $('.devices').setAttribute('aria-label', label + '示意，' + detail);
   $('#device-copy').innerText = copy;
 };
 $('.wallpaper').innerHTML = Array.from({length: 62}, (_, i) =>

@@ -221,10 +221,11 @@
           <div class="eyebrow"><span>04</span>日常</div>
           <h2 id="daily-title">看一眼，<br>就知道进度。</h2>
           <p id="device-copy" aria-live="polite">中号小组件显示剩余时间，<br>也列出开始时间和目标时间。</p>
-          <div class="tabs" role="group" aria-label="切换展示位置">
+          <div class="tabs" role="group" aria-label="切换日常使用示例">
             <button data-device="home" aria-pressed="true">主屏幕</button>
             <button data-device="lock" aria-pressed="false">锁定屏幕</button>
             <button data-device="island" aria-pressed="false">灵动岛</button>
+            <button data-device="reminder" aria-pressed="false">提醒</button>
           </div>
         </div>
         <div class="devices" data-view="home" role="img" aria-label="断时小组件示意，16:8 断食中，距离目标 9 小时 41 分钟">
@@ -251,6 +252,17 @@
               <div class="lock-view">
                 <div class="lock-time">1:19</div>
                 <div class="live"><img src="mark.svg" alt=""><div>断食中<b>09:41:00</b></div><div>目标<b>16:8</b></div></div>
+              </div>
+              <div class="reminder-view">
+                <div class="lock-time">10:00</div>
+                <div class="notice">
+                  <img src="mark.svg" alt="">
+                  <div>
+                    <div class="notice-meta">断时<span>现在</span></div>
+                    <strong>距离断食目标还有 1 小时</strong>
+                    <div>预计在 11:00 达成目标。</div>
+                  </div>
+                </div>
               </div>
             </div>
           </div>
@@ -301,6 +313,7 @@
   <footer class="dark">
     <div class="wrap footer-row">
       <a href="#top" class="brand" aria-label="断时，返回顶部"><img src="mark.svg" alt=""><img src="wordmark.svg" alt="断时"></a>
+      <a class="contact" href="mailto:yofeecai@gmail.com">yofeecai@gmail.com</a>
       <div class="legal">
         <a href="https://yofeecai.github.io/quietfast-privacy/support.html?lang=zh-Hans">技术支持</a>
         <a href="https://yofeecai.github.io/quietfast-privacy/">隐私政策</a>
