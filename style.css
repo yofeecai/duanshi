@@ -191,11 +191,9 @@ body:has(dialog[open]) { overflow: hidden }
 .adjust button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #c8c8ca; border-radius: 50% }
 .adjust button:disabled { opacity: .36 }
 .presets { gap: 10px; flex-wrap: wrap; margin-top: 36px }
-.presets button { display: inline-flex; gap: 6px; justify-content: center; align-items: center; padding: 0 18px; background: white; min-height: 46px; border-radius: 24px; font: 500 17px/1 var(--numbers); transition: background-color .18s, color .18s }
-.presets small { font: 600 12px/1 system-ui }
+.presets button { display: inline-flex; justify-content: center; align-items: center; padding: 0 18px; background: white; min-height: 46px; border-radius: 24px; font: 500 17px/1 var(--numbers); transition: background-color .18s, color .18s }
 .presets [aria-pressed=true] { background: var(--ink); color: white }
 .presets [aria-pressed=true]:focus-visible { outline-color: var(--ink) }
-#plan-access { margin-top: 17px; font-size: 15px }
 
 /* 记录与趋势 */
 .tabs { gap: 26px; margin-top: 32px }
@@ -283,11 +281,9 @@ details p { padding-right: 22px; padding-bottom: 26px; color: var(--secondary); 
 .closing h2 { display: flex; align-items: center; justify-content: center; font-size: clamp(31px, 3.4vw, 56px); margin: 24px 0 40px }
 .closing h2 img { height: .92em; filter: invert(1) }
 .closing h2 span { margin-left: .45em; color: #aaa }
-footer .wrap { border-top: 1px solid var(--line); padding: 26px 0 40px }
-.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px }
+.footer-row { display: flex; align-items: center; justify-content: space-between; gap: 18px; border-top: 1px solid var(--line); padding-block: 26px }
 footer .brand img { height: 22px }
 .legal { gap: 24px; font-size: 14px }
-footer p { margin-top: 20px; font-size: 13px; line-height: 1.85; color: var(--secondary) }
 
 @media (hover: hover) {
   .pill:hover { opacity: .88 }
@@ -384,7 +380,6 @@ footer p { margin-top: 20px; font-size: 13px; line-height: 1.85; color: var(--se
   h2 { font-size: clamp(34px, 9vw, 45px); margin: 19px 0 16px }
   .copy p { font-size: 16px }
   .timeline, .presets, #result { margin-top: 24px }
-  #plan-access { margin-top: 13px; font-size: 14px }
   .clock { width: min(82%, 320px) }
   .timer-actions { margin-top: 25px }
   #plan-dial { width: min(89%, 340px) }
@@ -405,7 +400,6 @@ footer p { margin-top: 20px; font-size: 13px; line-height: 1.85; color: var(--se
   summary { padding-block: 20px; font-size: 17px }
   details p { font-size: 15px }
   .footer-row { flex-direction: column; align-items: start; gap: 6px }
-  footer p { margin-top: 10px }
   footer .brand img { height: 21px }
   .final-mark { width: 56px }
 }

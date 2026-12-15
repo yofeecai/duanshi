@@ -147,11 +147,10 @@ function chooseHours(value) {
   $('#handle').setAttribute('transform', 'translate(' + x + ' ' + y + ')');
   $('#plan-name').textContent = hours + ':' + (24 - hours);
   $('#ratio').textContent = '断食 ' + hours + ' 小时 · 进食 ' + (24 - hours) + ' 小时';
-  $('#plan-access').textContent = hours > 16 ? '此计划需要断时 Pro。' : '此计划可免费使用。';
   $('#less').disabled = hours === 12;
   $('#more').disabled = hours === 23;
   dial.setAttribute('aria-valuenow', hours);
-  dial.setAttribute('aria-valuetext', $('#ratio').textContent + '，' + $('#plan-access').textContent);
+  dial.setAttribute('aria-valuetext', $('#ratio').textContent);
   for (const preset of all('[data-hours]')) preset.setAttribute('aria-pressed', +preset.dataset.hours === hours);
 }
 for (const preset of all('[data-hours]')) preset.onclick = () => chooseHours(+preset.dataset.hours);
