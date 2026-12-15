@@ -38,6 +38,7 @@ button, summary, a, input { outline-offset: 5px }
 [hidden] { display: none !important }
 .symbols { position: absolute; width: 0; height: 0 }
 .icon { width: 1.16em; height: 1.16em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round }
+#restart .icon, .adjust .icon, summary .icon { flex: none; width: 20px; height: 20px }
 .wrap { width: min(100% - var(--gutter)*2, 1280px); margin-inline: auto }
 .skip { position: fixed; z-index: 10; top: 1rem; left: 1rem; transform: translateY(-190%); background: white; padding: 12px 18px }
 .skip:focus { transform: none }
@@ -134,7 +135,6 @@ h2 { font-size: clamp(38px, 4.2vw, 62px); margin: 22px 0 22px }
 .timer-actions .modes button { padding-inline: 15px }
 .timer-actions .modes:has(:disabled) { opacity: .6 }
 #restart { display: flex; align-items: center; justify-content: center; gap: 7px; font-size: 15px; color: var(--secondary); height: 48px; min-width: 48px; border-radius: 99px; background: var(--soft) }
-#restart svg { width: 20px; height: 20px }
 #modes:not([hidden]) ~ #restart span { display: none }
 #modes[hidden] ~ #restart { padding-inline: 20px }
 .timeline, #result { margin-top: 38px }
@@ -188,7 +188,7 @@ body:has(dialog[open]) { overflow: hidden }
 #handle { pointer-events: all; cursor: grab; touch-action: none }
 .knob { filter: drop-shadow(0 2px 3px #0002); transform-origin: center; transform-box: fill-box }
 .adjust { gap: 18px; margin-top: 21px; font-size: 15px; font-weight: 500 }
-.adjust button { width: 44px; height: 44px; border: 1px solid #c8c8ca; border-radius: 50%; font: 400 23px/1 system-ui }
+.adjust button { display: grid; place-items: center; flex: none; width: 44px; height: 44px; border: 1px solid #c8c8ca; border-radius: 50% }
 .adjust button:disabled { opacity: .36 }
 .presets { gap: 10px; flex-wrap: wrap; margin-top: 36px }
 .presets button { display: inline-flex; gap: 6px; justify-content: center; align-items: center; padding: 0 18px; background: white; min-height: 46px; border-radius: 24px; font: 500 17px/1 var(--numbers); transition: background-color .18s, color .18s }
@@ -274,8 +274,7 @@ dd { text-align: right; font-weight: 550 }
 details { border-top: 1px solid var(--line) }
 summary { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-block: 23px; cursor: pointer; list-style: none; font-weight: 550; font-size: 18px }
 summary::-webkit-details-marker { display: none }
-summary::after { content: "+"; font: 300 23px/1 system-ui }
-details[open] summary::after { content: "−" }
+details[open] summary [href="#plus"], details:not([open]) summary [href="#minus"] { display: none }
 details p { padding-right: 22px; padding-bottom: 26px; color: var(--secondary); line-height: 1.9 }
 
 /* 下载与页脚 */
