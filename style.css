@@ -29,7 +29,7 @@ body {
   background: var(--paper);
 }
 button, a { color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation }
-button { border: 0; padding: 0; background: none; font: inherit; cursor: pointer }
+button { appearance: none; border: 0; padding: 0; background: none; font: inherit; cursor: pointer }
 button:disabled { cursor: default }
 a { text-decoration: none }
 img, svg { display: block }
@@ -84,13 +84,21 @@ h1 { font-size: clamp(54px, 6.45vw, 100px); margin: 24px 0 18px; white-space: no
 .hero p { color: #bcbcc0; font-size: clamp(17px, 1.4vw, 22px); line-height: 1.75 }
 .hero .actions { margin-top: clamp(34px, 3.5vw, 55px) }
 .instrument { position: relative; width: min(120%, 82svh); min-width: 94%; justify-self: center; transform: translateX(3%); aspect-ratio: 1; display: grid; place-items: center }
-.blueprint { position: absolute; width: 100%; height: 100%; overflow: visible; pointer-events: none; mask-image: radial-gradient(circle closest-side, black 78%, #0009 91%, transparent 100%) }
+.blueprint { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; mask-image: radial-gradient(circle closest-side, black 78%, #0009 91%, transparent 100%) }
 .indices { font: 500 18px var(--mono); letter-spacing: .1em; color: #c6c6c6; stroke: var(--black); stroke-width: 8; paint-order: stroke }
 #ticks { transition: opacity .22s; opacity: .83 }
-.instrument:has(#emblem:is(:hover,:focus-visible):enabled) #ticks { opacity: 1 }
-#emblem { width: 48%; aspect-ratio: 1; position: relative; border-radius: 50%; color: #fafafa }
-#emblem svg { width: 100%; height: 100% }
+#emblem:is(:hover,:focus-visible):enabled #ticks { opacity: 1 }
+#emblem {
+  position: absolute; inset: 0; display: grid; place-items: center; border-radius: 50%; color: #fafafa;
+  background: radial-gradient(closest-side, #1b1b1c, #151516 54%, transparent 86%);
+}
+#emblem .mark { position: relative; width: 48%; pointer-events: none }
+#emblem:focus-visible { outline-offset: -12px }
 #emblem:disabled { opacity: 1 }
+#glint, #sweep { opacity: 0 }
+#motion { position: absolute; bottom: 9%; right: 9%; width: 44px; height: 44px; padding: 6px; border-radius: 50%; color: #a0a0a4 }
+#motion:is(:hover,:focus-visible) { color: white }
+.instrument:not(.paused) .play, .instrument.paused .pause { display: none }
 
 /* 每节只有一件可操作的主图。 */
 .split {
@@ -148,13 +156,26 @@ h2 { font-size: clamp(38px, 4.2vw, 62px); margin: 22px 0 22px }
 #result p { color: var(--ink); font-weight: 500 }
 #finish:disabled { opacity: .45 }
 #result a { border-bottom: 1px solid; font-size: 16px; margin-top: 8px }
-dialog { width: min(400px, 100% - 32px); text-align: center; padding: 32px 22px 16px; border: 0; border-radius: 22px }
-dialog::backdrop { background: #0007 }
-dialog h3 { font-size: 18px; font-weight: 500 }
-#duration { display: block; margin: 24px 0 4px; font: 600 clamp(22px, 6vw, 31px) var(--numbers) }
-dialog p, #times { color: var(--secondary); font-size: 14px }
-dialog p { margin: 28px 0 16px }
-dialog button { width: 100%; margin-bottom: 8px }
+dialog {
+  width: min(396px, 100% - 32px); max-width: none; max-height: calc(100dvh - 32px);
+  text-align: center; padding: 30px clamp(16px, 5vw, 24px) 24px; border: 0; border-radius: 24px;
+  background: var(--paper); color: var(--ink); box-shadow: 0 16px 64px #0002; overscroll-behavior: contain;
+}
+dialog::backdrop { background: #0006; backdrop-filter: blur(5px) }
+dialog h3 { font-size: 17px; font-weight: 550 }
+#duration { display: block; margin: 20px 0 4px; font: 600 clamp(26px, 7.8vw, 34px)/1.25 var(--numbers) }
+dialog p, #times { color: var(--secondary); font-size: 14px; text-wrap: balance }
+dialog p { margin: 24px 0 18px }
+.dialog-actions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px }
+.dialog-actions .pill { min-height: 50px; padding: 10px 6px; white-space: normal; font-size: 16px; outline-offset: 3px }
+#cancel { background: #efeff0; color: var(--ink); font-weight: 500 }
+#cancel:hover { background: #e6e6e8 }
+@media (max-height: 400px) {
+  dialog { padding-block: 16px }
+  #duration { margin-top: 8px; font-size: 26px }
+  dialog p { margin: 12px 0 }
+  .dialog-actions .pill { min-height: 44px }
+}
 body:has(dialog[open]) { overflow: hidden }
 
 /* 单日计划 */
@@ -283,7 +304,25 @@ footer p { margin-top: 20px; font-size: 13px; line-height: 1.85; color: var(--se
 }
 @media (prefers-reduced-motion: no-preference) {
   :root { scroll-behavior: smooth }
-  .blueprint { animation: reveal .7s ease-out }
+  .pill:active { transform: scale(.97) }
+  .blueprint { animation: reveal .6s ease-out }
+  #ticks path { animation: light-tick .4s ease-out backwards }
+  /* 表盘 viewBox 的圆心为 (0, 0)。 */
+  #sweep, .needle { transform-origin: 0 0 }
+  #sweep { opacity: 1; animation: orbit 60s linear infinite }
+  .needle { transform: rotate(50deg); animation: settle 1.25s cubic-bezier(.23,.82,.25,1) }
+  .instrument:is(.paused,.away) :is(#sweep,.needle) { animation-play-state: paused }
+  #glint { transition: opacity .3s }
+  #glint.lit { opacity: .66 }
+  #emblem .mark { transition: transform .36s cubic-bezier(.2,.8,.2,1) }
+  @media (hover: hover) {
+    #emblem:hover .mark { transform: scale(1.018) }
+  }
+  #emblem:enabled:active { opacity: 1 }
+  #emblem:active .mark { transform: scale(.97); transition-duration: .12s }
+  @keyframes orbit { to { transform: rotate(1turn) } }
+  @keyframes settle { from { transform: rotate(0deg); opacity: 0 } }
+  @keyframes light-tick { from { opacity: 0 } 38% { opacity: 1; stroke-width: 3 } }
   .home-view, .lock-view, [data-view="island"] .island { animation: reveal .22s ease-out }
   #detail.over { animation: pulse 1.5s ease-in-out infinite alternate }
   @keyframes pulse { from { opacity: .5 } to { opacity: .75 } }

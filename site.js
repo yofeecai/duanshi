@@ -109,20 +109,21 @@ $('#restart').onclick = () => {
 };
 $('#start').onclick = () => {
   jumpTo(0, 'running');
-  $('#count-down').focus({preventScroll: true});
+  $('#modes [aria-pressed=true]').focus({preventScroll: true});
 };
 $('#finish').onclick = () => {
   draft = elapsed;
   $('#duration').textContent = durationLabel(draft);
   $('#times').textContent = at(0, draft < 60) + ' — ' + at(draft, draft < 60);
-  $('#cancel').textContent = mode === 'running' ? '继续计时' : '返回示例';
+  $('#save-note').textContent = saved ? '将替换上一笔示例，刷新后清除。' : '示例仅保存在本页，刷新后清除。';
+  $('#cancel').textContent = mode === 'running' ? '继续断食' : '返回示例';
   dialog.showModal();
 };
 $('#cancel').onclick = () => dialog.close();
 $('#save').onclick = () => {
   dialog.close();
   saved = draft;
-  $('#result p').textContent = '示例已保存，实际时长 ' + durationLabel(saved) + '。';
+  $('#result p').textContent = '已保存示例，实际时长 ' + durationLabel(saved) + '。';
   jumpTo(saved, 'saved');
   selectChart('duration', 0, 6);
   $('#result a').focus();
@@ -188,9 +189,9 @@ chooseHours(16);
 
 // 独立的设备示意共享同一时刻，切换位置不改变正在体验的计时。
 const examples = {
-  home: ['主屏幕小组件', $('#device-copy').textContent],
-  lock: ['锁定屏幕实时活动', '抬起手机，从锁定屏幕的实时活动查看计时状态和剩余时间。'],
-  island: ['灵动岛', '在支持灵动岛的 iPhone 上，切换到其他 App 也能看到断食进度。']
+  home: ['主屏幕小组件', $('#device-copy').innerText],
+  lock: ['锁定屏幕实时活动', '开启实时活动后，在锁定屏幕\n就能查看计时状态和剩余时间。'],
+  island: ['灵动岛', '在支持灵动岛的 iPhone 上，\n实时活动也能显示断食进度。']
 };
 for (const tab of all('[data-device]')) tab.onclick = () => {
   const place = tab.dataset.device;
@@ -198,7 +199,7 @@ for (const tab of all('[data-device]')) tab.onclick = () => {
   for (const button of all('[data-device]')) button.setAttribute('aria-pressed', button === tab);
   $('.devices').dataset.view = place;
   $('.devices').setAttribute('aria-label', label + '示意，16:8 断食中，距离目标 9 小时 41 分钟');
-  $('#device-copy').textContent = copy;
+  $('#device-copy').innerText = copy;
 };
 $('.wallpaper').innerHTML = Array.from({length: 62}, (_, i) =>
   `<path d="M-100 ${310 + i * 6}C${205 + i * 3} ${525 - i * 6} ${200 + i} ${60 + i * 6} 540 ${60 + i * 6}"/>`
@@ -327,7 +328,9 @@ function drawChart() {
     });
   } else {
     const weight = chart === 'weight';
-    const max = weight ? 73 : [24, 120, 480][period];
+    // 长时间停留在计时页后，纵轴仍要容纳整笔记录，给选中标记留出空间。
+    const max = weight ? 73 : Math.max([24, 120, 480][period],
+      Math.ceil(Math.max(...series.map(item => item.value)) / hour * 1.08 / 4) * 4);
     const min = weight ? 63 : 0;
     const spacing = (w - 34) / n;
     const baseline = h - 28;
@@ -357,8 +360,12 @@ function drawChart() {
   plot.innerHTML = '<svg aria-hidden="true">' + elements.join('') + '</svg>';
   showMetric();
 }
-for (const tab of all('[data-chart]')) tab.onclick = () => selectChart(tab.dataset.chart);
-periods.forEach((button, i) => { button.onclick = () => selectChart(chart, i); });
+for (const tab of all('[data-chart]')) tab.onclick = () => {
+  if (chart !== tab.dataset.chart) selectChart(tab.dataset.chart);
+};
+periods.forEach((button, i) => {
+  button.onclick = () => { if (period !== i) selectChart(chart, i); };
+});
 function itemAt(event) {
   const rect = plot.getBoundingClientRect();
   const x = event.clientX - rect.left;

@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <meta name="theme-color" content="#0d0d0d">
   <title>断时 Quiet Fast · 安静的轻断食计时与记录</title>
-  <meta name="description" content="为 iPhone 设计的轻断食计时与记录工具。选择计划，随时看进度，按实际时间留下一笔记录。无需注册，没有广告。">
+  <meta name="description" content="断时是为 iPhone 设计的轻断食计时器。选择计划，随时查看进度，按实际时长记录。无需注册，没有广告。">
   <meta property="og:title" content="断时 Quiet Fast · 安静地记录">
   <meta property="og:description" content="在 iPhone 上计时、补记和回看每一次轻断食。无需注册，没有广告。">
   <meta property="og:locale" content="zh_CN">
@@ -40,43 +40,67 @@
         <div class="hero-copy">
           <div class="eyebrow" lang="en">Quiet Fast</div>
           <h1 id="headline">安静地记录</h1>
-          <p>为 iPhone 设计的轻断食计时与记录工具。</p>
+          <p>为 iPhone 设计的轻断食计时器。</p>
           <div class="actions">
-            <a class="pill" href="#timer">体验断时 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
+            <a class="pill" href="#timer">体验计时 <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a>
             <a class="jump" href="https://apps.apple.com/cn/app/id6808470535">App Store 下载 <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
           </div>
         </div>
         <div class="instrument">
-          <svg class="blueprint" viewBox="-400 -400 800 800" aria-hidden="true" fill="none">
-            <defs>
-              <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
-                <path d="M0 48V0H48" stroke="#fff" stroke-opacity=".18"/>
-              </pattern>
-              <path id="cross" d="M-7 0H7M0-7V7" stroke="white" stroke-width="1.5"/>
-            </defs>
-            <rect x="-600" y="-600" width="1200" height="1200" fill="url(#grid)"/>
-            <g stroke="white" stroke-opacity=".23">
-              <circle r="364"/><circle r="300"/><circle r="227" stroke-dasharray="2 5"/>
-              <path d="M0-600V600M-600 0H600M-192-480V480M192-480V480M-480-192H480M-480 192H480"/>
-              <path d="M-335-335 335 335M-335 335 335-335" stroke-dasharray="4 6" opacity=".65"/>
-            </g>
-            <g id="ticks" stroke="white"></g>
-            <g class="indices" text-anchor="middle" fill="currentColor" dominant-baseline="central">
-              <text y="-328">00</text><text x="328">06</text>
-              <text y="328">12</text><text x="-328">18</text>
-            </g>
-            <g opacity=".85">
-              <use href="#cross" x="-192" y="-192"/><use href="#cross" x="192" y="-192"/>
-              <use href="#cross" x="192" y="192"/><use href="#cross" x="-192" y="192"/>
-            </g>
-          </svg>
           <button id="emblem" aria-label="播放断时品牌动效" title="播放品牌动效">
-            <svg viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
+            <svg class="blueprint" viewBox="-400 -400 800 800" aria-hidden="true" fill="none">
+              <defs>
+                <pattern id="grid" width="48" height="48" patternUnits="userSpaceOnUse">
+                  <path d="M0 48V0H48" stroke="#fff" stroke-opacity=".18"/>
+                </pattern>
+                <path id="cross" d="M-7 0H7M0-7V7" stroke="white" stroke-width="1.5"/>
+                <linearGradient id="trail">
+                  <stop stop-color="white" stop-opacity="0"/>
+                  <stop offset="1" stop-color="white" stop-opacity=".88"/>
+                </linearGradient>
+                <radialGradient id="shine">
+                  <stop stop-color="white" stop-opacity=".3"/>
+                  <stop offset="1" stop-color="white" stop-opacity="0"/>
+                </radialGradient>
+              </defs>
+              <rect x="-600" y="-600" width="1200" height="1200" fill="url(#grid)"/>
+              <g stroke="white" stroke-opacity=".23">
+                <circle r="364"/><circle r="300"/><circle r="227" stroke-dasharray="2 5"/>
+                <path d="M0-600V600M-600 0H600M-192-480V480M192-480V480M-480-192H480M-480 192H480"/>
+                <path d="M-335-335 335 335M-335 335 335-335" stroke-dasharray="4 6" opacity=".65"/>
+              </g>
+              <g id="ticks" stroke="white"></g>
+              <circle id="glint" r="84" fill="url(#shine)"/>
+              <g id="sweep">
+                <g class="needle">
+                  <path d="M-150-259.808A300 300 0 0 1 0-300" stroke="url(#trail)" stroke-width="2"/>
+                  <path d="M0-215V-298" stroke="white" stroke-width="2" stroke-linecap="round"/>
+                  <circle cy="-300" r="21" fill="url(#shine)"/>
+                  <circle cy="-300" r="5" fill="white"/>
+                </g>
+              </g>
+              <g class="indices" text-anchor="middle" fill="currentColor" dominant-baseline="central">
+                <text y="-328">00</text><text x="328">06</text>
+                <text y="328">12</text><text x="-328">18</text>
+              </g>
+              <g opacity=".85">
+                <use href="#cross" x="-192" y="-192"/><use href="#cross" x="192" y="-192"/>
+                <use href="#cross" x="192" y="192"/><use href="#cross" x="-192" y="192"/>
+              </g>
+            </svg>
+            <svg class="mark" viewBox="0 0 100 100" aria-hidden="true" fill="currentColor">
               <circle cx="50" cy="50" r="45.5" fill="none" stroke="currentColor" stroke-width="9"/>
               <path id="sector" d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/>
               <defs><clipPath id="inside"><path d="M50 50 40.9258 83.86536A35.06 35.06 0 0 1 50 14.94Z"/></clipPath></defs>
               <circle id="fill" clip-path="url(#inside)" cx="19.44" cy="50" r="0"/>
               <path id="check" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+          <button id="motion" aria-label="暂停秒针" title="暂停秒针" hidden>
+            <svg viewBox="0 0 32 32" aria-hidden="true" fill="currentColor">
+              <circle cx="16" cy="16" r="15.5" stroke="currentColor" stroke-opacity=".35" fill="none"/>
+              <path class="pause" d="M12 11h2.7v10H12zm5.3 0H20v10h-2.7z"/>
+              <path class="play" d="M13 10.5 22 16l-9 5.5Z"/>
             </svg>
           </button>
         </div>
@@ -88,7 +112,7 @@
         <div class="copy">
           <div class="eyebrow"><span>01</span>计时</div>
           <h2 id="timer-title">什么时候结束，<br>由你决定。</h2>
-          <p>达标后，计时仍会继续。无论提前结束还是晚一点结束，都按实际时长记录。</p>
+          <p>达标后，计时仍会继续。<br>保存时，按实际时长记录。</p>
           <div class="timeline" id="timeline">
             <label for="elapsed">16:8 计时示例 <strong id="sample-time"></strong></label>
             <div class="ruler">
@@ -125,9 +149,11 @@
         <h3 id="confirm-title">结束一次 16:8 断食</h3>
         <strong id="duration"></strong>
         <div id="times"></div>
-        <p id="save-note">示例仅在本页保留一笔，刷新后清除。</p>
-        <button id="save" class="pill">结束并保存</button>
-        <button class="jump" id="cancel" autofocus>继续计时</button>
+        <p id="save-note"></p>
+        <div class="dialog-actions">
+          <button id="cancel" class="pill" autofocus>返回示例</button>
+          <button id="save" class="pill">结束并保存</button>
+        </div>
       </dialog>
     </section>
 
@@ -169,7 +195,7 @@
         <div class="copy">
           <div class="eyebrow"><span>03</span>记录</div>
           <h2 id="records-title">每一次，<br>都有记录。</h2>
-          <p>忘了计时可以补记，记错了也能改。回看一周的断食时长，还能读到当时写下的心情和笔记。</p>
+          <p>忘了计时可以补记，记错了也能改。<br>按周、月、年回看断食时长。</p>
           <div class="tabs" role="group" aria-label="查看示例记录">
             <button data-chart="duration" aria-pressed="true">断食时长</button><button data-chart="distribution" aria-pressed="false">近期分布</button><button data-chart="weight" aria-pressed="false">体重趋势</button>
           </div>
@@ -193,7 +219,7 @@
         <div class="copy">
           <div class="eyebrow"><span>04</span>日常</div>
           <h2 id="daily-title">看一眼，<br>就知道进度。</h2>
-          <p id="device-copy" aria-live="polite">主屏幕小组件会显示剩余时间，也能看到开始时间和目标时间。</p>
+          <p id="device-copy" aria-live="polite">中号小组件显示剩余时间，<br>也列出开始时间和目标时间。</p>
           <div class="tabs" role="group" aria-label="切换展示位置">
             <button data-device="home" aria-pressed="true">主屏幕</button>
             <button data-device="lock" aria-pressed="false">锁定屏幕</button>
@@ -236,13 +262,13 @@
         <div class="copy">
           <div class="eyebrow"><span>05</span>隐私与使用</div>
           <h2 id="privacy-title">无需注册。<br>没有广告。</h2>
-          <p>打开就能开始。记录先保存在本机。</p>
+          <p>记录默认保存在本机。</p>
         </div>
         <div class="questions">
-          <details open><summary>记录会同步到哪里？</summary><p>默认保存在本机。使用断时 Pro 时，可以选择将断食记录同步到自己的 iCloud 私有数据库。体重记录仅保存在当前设备。</p></details>
-          <details><summary>哪些功能可以免费使用？</summary><p>12 至 16 小时的单日计划、计时、提醒、补记、历史统计、体重记录、小组件、实时活动，以及断食记录的导入与恢复都免费。</p></details>
-          <details><summary>断时 Pro 有哪些功能？</summary><p>Pro 提供 17 至 23 小时的单日计划和多日计划、断食记录的 iCloud 同步与导出，以及 App 内的自定义强调色。可以按月或按年订阅，也可以终身买断。</p></details>
-          <details><summary>换了手机，怎么找回记录？</summary><p>在新设备上，可以免费导入之前导出的断食记录。如果使用 Pro 并已开启 iCloud 同步，用同一个 Apple 账户登录并在断时中开启同步。以上方式均不包含体重记录。</p></details>
+          <details open><summary>记录会同步到哪里？</summary><p>使用断时 Pro 并开启同步后，断食记录会同步到你的 iCloud。体重记录只保存在本机。</p></details>
+          <details><summary>哪些功能免费？</summary><p>12 至 16 小时的单日计划、计时、提醒、补记、统计、体重记录、小组件和实时活动都免费。导入和恢复断食记录也免费。</p></details>
+          <details><summary>断时 Pro 有哪些功能？</summary><p>Pro 支持 17 至 23 小时的单日计划、多日计划、断食记录的 iCloud 同步与导出，以及自定义强调色。可按月或按年订阅，也可一次买断。</p></details>
+          <details><summary>换了手机，怎么恢复记录？</summary><p>在新手机上导入之前导出的断食记录。如果之前已开启 iCloud 同步，也可以登录同一 Apple 账户，在断时 Pro 中开启同步。两种方式都不包含体重记录。</p></details>
         </div>
       </div>
     </section>

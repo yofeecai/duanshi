@@ -8,6 +8,7 @@ for (let i = 0; i < 144; i++) {
   tick.setAttribute('transform', 'rotate(' + i * 2.5 + ')');
   tick.setAttribute('stroke-width', quarter ? 3 : major ? 2 : 1.2);
   tick.setAttribute('opacity', major ? .92 : .56);
+  tick.style.animationDelay = i * 6 + 'ms';
   ticks.append(tick);
 }
 
@@ -122,11 +123,34 @@ function motionState(ms){
 }
 
 const emblem = document.querySelector('#emblem');
+const instrument = emblem.closest('.instrument');
+const glint = emblem.querySelector('#glint');
+const motion = document.querySelector('#motion');
 const sector = emblem.querySelector('#sector');
 const stroke = emblem.querySelector('#check');
 const fill = emblem.querySelector('#fill');
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 let frame = 0;
+
+// 光点只沿刻度移动，保持品牌图形和各层圆心对齐。
+emblem.onpointermove = event => {
+  if (reduced.matches || event.pointerType !== 'mouse') return;
+  const box = emblem.getBoundingClientRect();
+  const x = event.clientX - box.left - box.width / 2;
+  const y = event.clientY - box.top - box.height / 2;
+  const distance = Math.hypot(x, y);
+  glint.classList.toggle('lit', distance > box.width * .14);
+  if (distance) glint.setAttribute('transform', 'translate(' + 276*x/distance + ' ' + 276*y/distance + ')');
+};
+emblem.onpointerleave = () => glint.classList.remove('lit');
+motion.onclick = () => {
+  const paused = instrument.classList.toggle('paused');
+  motion.title = paused ? '继续走秒' : '暂停秒针';
+  motion.setAttribute('aria-label', motion.title);
+};
+new IntersectionObserver(([entry]) => {
+  instrument.classList.toggle('away', !entry.isIntersecting);
+}).observe(instrument);
 
 function render(time) {
   const state = motionState(time);
@@ -149,10 +173,12 @@ emblem.onclick = () => {
 };
 
 function applyMotionPreference() {
+  motion.hidden = reduced.matches;
   emblem.disabled = reduced.matches;
   emblem.title = reduced.matches ? '' : '播放品牌动效';
   emblem.setAttribute('aria-label', reduced.matches ? '断时标志' : '播放断时品牌动效');
   if (reduced.matches) {
+    glint.classList.remove('lit');
     cancelAnimationFrame(frame);
     frame = 0;
     render(total);
